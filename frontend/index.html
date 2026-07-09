@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Scheme Sahayak — Find Government Schemes You Qualify For</title>
+
+<!-- React + Babel via CDN: no npm/build step needed, just open this file -->
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --paper: #FBF8F2;
+    --ink: #1E2A28;
+    --teal: #145C4B;
+    --teal-dark: #0D3F33;
+    --marigold: #E2933A;
+    --line: #E4DDCB;
+    --muted: #6B7570;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .top-bar {
+    background: var(--teal-dark);
+    color: #fff;
+    padding: 10px 24px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    letter-spacing: 0.02em;
+  }
+
+  header.hero {
+    padding: 56px 24px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero .mark {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--marigold);
+    margin-right: 8px;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    color: var(--teal);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 0 0 14px;
+    color: var(--teal-dark);
+    line-height: 1.15;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 32px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 560px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--teal-dark);
+  }
+
+  input, select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--teal);
+  }
+
+  .field-full { grid-column: 1 / -1; }
+
+  button.submit {
+    margin-top: 24px;
+    width: 100%;
+    padding: 14px;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  button.submit:hover { background: var(--teal-dark); }
+  button.submit:disabled { background: #A9B3AF; cursor: default; }
+
+  .results-heading {
+    margin: 40px 0 18px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    color: var(--teal-dark);
+  }
+
+  .scheme-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--marigold);
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+  }
+
+  .scheme-card .category {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .scheme-card h3 {
+    margin: 0 0 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .scheme-card p {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  .scheme-card .benefit {
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .scheme-card a {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--marigold);
+    padding-bottom: 1px;
+  }
+
+  .empty, .error {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .error { color: #A13B2B; }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12.5px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState } = React;
+
+// Change this if your backend runs on a different host/port
+const API_BASE = "http://localhost:8000";
+
+function App() {
+  const [form, setForm] = useState({
+    age: 25,
+    occupation: "farmer",
+    income: 100000,
+    gender: "male",
+    state: "any",
+  });
+  const [results, setResults] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    setResults(null);
+
+    try {
+      const response = await fetch(`${API_BASE}/api/match`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          age: Number(form.age),
+          occupation: form.occupation,
+          income: Number(form.income),
+          gender: form.gender,
+          state: form.state,
+        }),
+      });
+
+      if (!response.ok) throw new Error("Server returned an error");
+      const data = await response.json();
+      setResults(data);
+    } catch (err) {
+      setError(
+        "Could not reach the server. Make sure the backend is running at " + API_BASE
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <React.Fragment>
+      <div className="top-bar">
+        <span>Scheme Sahayak</span>
+        <span>Government Scheme Finder</span>
+      </div>
+
+      <header className="hero">
+        <div className="eyebrow"><span className="mark"></span>Free &amp; Independent Guidance</div>
+        <h1>Find welfare schemes<br/>you actually qualify for</h1>
+        <p>Answer five simple questions. We match you against real government schemes — no forms, no waiting in lines.</p>
+      </header>
+
+      <main>
+        <div className="card">
+          <form onSubmit={handleSubmit}>
+            <div className="form-grid">
+              <div>
+                <label>Your age</label>
+                <input type="number" name="age" min="0" max="100" value={form.age} onChange={handleChange} required />
+              </div>
+
+              <div>
+                <label>Occupation</label>
+                <select name="occupation" value={form.occupation} onChange={handleChange}>
+                  <option value="farmer">Farmer</option>
+                  <option value="student">Student</option>
+                  <option value="business owner">Business owner</option>
+                  <option value="unemployed">Unemployed</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label>Annual family income (Rs.)</label>
+                <input type="number" name="income" min="0" step="5000" value={form.income} onChange={handleChange} required />
+              </div>
+
+              <div>
+                <label>Gender</label>
+                <select name="gender" value={form.gender} onChange={handleChange}>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div className="field-full">
+                <label>State</label>
+                <select name="state" value={form.state} onChange={handleChange}>
+                  <option value="any">Any / National schemes</option>
+                  <option value="odisha">Odisha</option>
+                  <option value="bihar">Bihar</option>
+                  <option value="uttar pradesh">Uttar Pradesh</option>
+                  <option value="maharashtra">Maharashtra</option>
+                  <option value="west bengal">West Bengal</option>
+                  <option value="karnataka">Karnataka</option>
+                  <option value="tamil nadu">Tamil Nadu</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" className="submit" disabled={loading}>
+              {loading ? "Searching…" : "Find my schemes"}
+            </button>
+          </form>
+        </div>
+
+        {error && <div className="error">{error}</div>}
+
+        {results && (
+          <React.Fragment>
+            <div className="results-heading">
+              {results.length > 0
+                ? `You may be eligible for ${results.length} scheme${results.length > 1 ? "s" : ""}`
+                : "No matching schemes found"}
+            </div>
+
+            {results.length === 0 && (
+              <div className="empty">Try adjusting your income or occupation and search again.</div>
+            )}
+
+            {results.map((scheme) => (
+              <div className="scheme-card" key={scheme.id}>
+                <div className="category">{scheme.category}</div>
+                <h3>{scheme.scheme_name}</h3>
+                <p>{scheme.description}</p>
+                <div className="benefit"><strong>Benefit:</strong> {scheme.benefit}</div>
+                <a href={scheme.apply_link} target="_blank" rel="noreferrer">Apply here →</a>
+              </div>
+            ))}
+          </React.Fragment>
+        )}
+      </main>
+
+      <footer>
+        This tool provides general guidance only. Please verify eligibility on the official scheme website before applying.
+      </footer>
+    </React.Fragment>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+
+</body>
+</html>

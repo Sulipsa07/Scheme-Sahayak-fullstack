@@ -1,0 +1,21 @@
+scheme_name,category,min_age,max_age,occupation,max_income,gender,state,description,benefit,apply_link
+PM-KISAN,Farmer,18,100,farmer,1000000,any,any,Income support scheme for small and marginal farmer families,Rs 6000 per year in 3 installments directly to bank account,https://pmkisan.gov.in
+PM Fasal Bima Yojana,Farmer,18,100,farmer,1000000,any,any,Crop insurance scheme protecting farmers against crop loss,Insurance cover against crop failure due to natural calamities,https://pmfby.gov.in
+Kisan Credit Card,Farmer,18,100,farmer,1000000,any,any,Easy credit access for farmers for agricultural needs,Low interest short term loans for farming needs,https://www.myscheme.gov.in/schemes/kcc
+PM Ujjwala Yojana,Women,18,100,any,100000,female,any,Free LPG gas connection scheme for women from poor households,Free LPG connection with financial assistance,https://pmuy.gov.in
+Sukanya Samriddhi Yojana,Women,0,10,any,1000000,female,any,Savings scheme for the girl child to secure her future education and marriage,High interest savings account for girl child,https://www.nsiindia.gov.in
+Beti Bachao Beti Padhao,Women,0,18,any,1000000,female,any,Scheme to improve welfare and education of girl children,Awareness support and scholarship linkages for girl children,https://wcd.nic.in/bbbp-schemes
+National Means-cum-Merit Scholarship,Student,13,20,student,150000,any,any,Scholarship for meritorious students from economically weaker sections,Rs 12000 per year scholarship,https://scholarships.gov.in
+National Scholarship Portal - Post Matric,Student,15,30,student,250000,any,any,Financial assistance for post matriculation studies for SC ST OBC minority students,Tuition fee and maintenance allowance,https://scholarships.gov.in
+PM Kaushal Vikas Yojana,Student,15,45,unemployed,1000000,any,any,Free skill development training for youth to improve employability,Free vocational training and certification,https://www.pmkvyofficial.org
+Atal Pension Yojana,Senior Citizen,18,40,any,1000000,any,any,Pension scheme for unorganised sector workers for old age income security,Guaranteed monthly pension after age 60,https://www.npscra.nsdl.co.in/scheme-details.php
+Indira Gandhi National Old Age Pension,Senior Citizen,60,100,any,100000,any,any,Monthly pension support for elderly people below poverty line,Monthly pension of Rs 200 to Rs 500,https://nsap.nic.in
+Indira Gandhi National Widow Pension,Senior Citizen,40,100,any,100000,female,any,Monthly pension support for widows from poor households,Monthly pension support for widows,https://nsap.nic.in
+Indira Gandhi National Disability Pension,Disability,18,100,any,100000,any,any,Monthly pension for persons with severe disability from poor households,Monthly pension support for disabled persons,https://nsap.nic.in
+Ayushman Bharat PM-JAY,Health,0,100,any,250000,any,any,Health insurance scheme for economically vulnerable families,Free health cover up to Rs 5 lakh per family per year,https://pmjay.gov.in
+PM Awas Yojana,Housing,18,100,any,300000,any,any,Housing scheme to provide affordable homes to urban and rural poor,Financial assistance to build or buy a house,https://pmaymis.gov.in
+PM Mudra Yojana,Business,18,100,business owner,1000000,any,any,Loan scheme for small and micro business owners without collateral,Loans up to Rs 10 lakh without collateral,https://www.mudra.org.in
+Stand-Up India,Business,18,100,business owner,1000000,female,any,Loan scheme to promote entrepreneurship among women and SC ST communities,Bank loans between Rs 10 lakh and Rs 1 crore,https://www.standupmitra.in
+PM SVANidhi,Business,18,100,business owner,500000,any,any,Micro credit scheme for street vendors to restart their business,Working capital loan up to Rs 50000,https://pmsvanidhi.mohua.gov.in
+PM Jan Dhan Yojana,Financial Inclusion,10,100,any,1000000,any,any,Scheme to ensure access to basic banking and insurance for all,Zero balance bank account with accident insurance cover,https://pmjdy.gov.in
+National Family Benefit Scheme,Social Security,18,100,any,100000,any,any,Financial assistance to family after death of primary breadwinner,One time financial assistance to bereaved family,https://nsap.nic.in
